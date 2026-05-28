@@ -62,11 +62,15 @@ export default function AdminPage() {
   }
 
   async function handleUpdatePcCount(clientId: number, count: number) {
-    await fetch(`/api/admin/clients/${clientId}`, {
+    const res = await fetch(`/api/admin/clients/${clientId}`, {
       method: 'PATCH',
       headers: { 'Content-Type': 'application/json', 'x-admin-secret': secret },
       body: JSON.stringify({ pcCount: count }),
     })
+    if (!res.ok) {
+      const d = await res.json().catch(() => ({})) as { error?: string }
+      alert(d.error ?? 'Échec de la mise à jour')
+    }
     await fetchClients(secret)
   }
 

@@ -36,6 +36,8 @@ export default function ClientPortal() {
     navigator.clipboard.writeText(licenseKey).then(() => {
       setCopied(true)
       setTimeout(() => setCopied(false), 2000)
+    }).catch(() => {
+      setError('Impossible de copier automatiquement. Copiez la clé manuellement.')
     })
   }
 
