@@ -19,7 +19,7 @@ export async function POST(req: NextRequest) {
   }
 
   const { username, password, pcCount } = body
-  if (typeof username !== 'string' || typeof password !== 'string' || typeof pcCount !== 'number') {
+  if (typeof username !== 'string' || typeof password !== 'string' || typeof pcCount !== 'number' || !Number.isInteger(pcCount) || pcCount < 1) {
     return NextResponse.json({ error: 'Champs manquants ou invalides' }, { status: 400 })
   }
 

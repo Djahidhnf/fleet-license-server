@@ -58,4 +58,14 @@ describe('activateClient', () => {
     await expect(activateClient(db, 'testuser', 'password123', 'hw001', privateKeyPem))
       .rejects.toMatchObject({ status: 403 })
   })
+
+  it('does not return another client\'s key for the same hardware_id', async () => {
+    const hash2 = await bcrypt.hash('pass2', 10)
+    db.prepare('INSERT INTO clients (username, password_hash, pc_count) VALUES (?, ?, ?)').run('otheruser', hash2, 1)
+    // ClientA activates hw001
+    const key1 = await activateClient(db, 'testuser', 'password123', 'hw001', privateKeyPem)
+    // ClientB with valid credentials submits ClientA's hardware_id — must get their OWN new key
+    const key2 = await activateClient(db, 'otheruser', 'pass2', 'hw001', privateKeyPem)
+    expect(key1).not.toBe(key2)
+  })
 })

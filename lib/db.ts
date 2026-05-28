@@ -22,9 +22,10 @@ export function createDb(dbPath?: string): Db {
     CREATE TABLE IF NOT EXISTS activations (
       id           INTEGER PRIMARY KEY AUTOINCREMENT,
       client_id    INTEGER NOT NULL REFERENCES clients(id),
-      hardware_id  TEXT NOT NULL UNIQUE,
+      hardware_id  TEXT NOT NULL,
       license_key  TEXT NOT NULL,
-      activated_at INTEGER NOT NULL DEFAULT (unixepoch())
+      activated_at INTEGER NOT NULL DEFAULT (unixepoch()),
+      UNIQUE(client_id, hardware_id)
     );
   `)
   return db
