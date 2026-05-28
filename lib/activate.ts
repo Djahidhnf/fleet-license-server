@@ -34,7 +34,7 @@ export async function activateClient(
 
   if (client.pc_count <= 0) throw new ActivationError(403, 'Aucun emplacement PC disponible')
 
-  const licenseKey = generateLicenseKey(hardwareId, privateKeyPem, client.id)
+  const licenseKey = generateLicenseKey(hardwareId, privateKeyPem)
 
   try {
     db.transaction(() => {
